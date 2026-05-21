@@ -1,4 +1,4 @@
-<?php 
+<!-- <?php 
 	
 	// $name = "John Doe ";
 	// $age = "12";
@@ -249,33 +249,104 @@
 	// 	echo "<br>Regular price ang babayaran mo.";
 	// }
 
-	$inventory = [
-	    ["name" => "Laptop", "price" => 35000, "stock" => 5],
-	    ["name" => "Mouse", "price" => 500, "stock" => 0],
-	    ["name" => "Keyboard", "price" => 1200, "stock" => 12],
-	    ["name" => "Monitor", "price" => 7000, "stock" => 3]
-	];
+	// $inventory = [
+	//     ["name" => "Laptop", "price" => 35000, "stock" => 5],
+	//     ["name" => "Mouse", "price" => 500, "stock" => 0],
+	//     ["name" => "Keyboard", "price" => 1200, "stock" => 12],
+	//     ["name" => "Monitor", "price" => 7000, "stock" => 3]
+	// ];
 
-	echo "<h3>--- E-Commerce Product Status ---</h3>";
+	// echo "<h3>--- E-Commerce Product Status ---</h3>";
 
-	foreach ($inventory as $product) {
-	    // 1. I-check kung may stock o wala
-	    if ($product['stock'] > 0) {
-	        echo "Product: " . $product['name'] . " | Price: ₱" . $product['price'] . " | Status: Available";
+	// foreach ($inventory as $product) {
+	//     // 1. I-check kung may stock o wala
+	//     if ($product['stock'] > 0) {
+	//         echo "Product: " . $product['name'] . " | Price: ₱" . $product['price'] . " | Status: Available";
 	        
-	        // 2. Bonus Condition: Free Shipping para sa mamahaling aytem
-	        if ($product['price'] > 5000) {
-	            echo " <b>[✨ Eligible para sa Free Shipping!]</b>";
-	        }
+	//         // 2. Bonus Condition: Free Shipping para sa mamahaling aytem
+	//         if ($product['price'] > 5000) {
+	//             echo " <b>[✨ Eligible para sa Free Shipping!]</b>";
+	//         }
 	        
-	        echo "<br>";
-	    } else {
-	        // Kapag 0 ang stock
-	        echo "Product: " . $product['name'] . " | Status: <span style='color: red;'>💥 OUT OF STOCK</span><br>";
-	    }
-	}
+	//         echo "<br>";
+	//     } else {
+	//         // Kapag 0 ang stock
+	//         echo "Product: " . $product['name'] . " | Status: <span style='color: red;'>💥 OUT OF STOCK</span><br>";
+	//     }
+	// }
 
+	// $name = 'prince';
+
+	// if ($name === 'prince') {
+	// 	echo 'okay ka ah';
+	// } else {
+	// 	echo "aray ko!";
+	// }
+
+ 	// for ($i=0; $i < 10 ; $i++) { 
+ 	// 	if ($i == 5) {
+ 	// 		continue;
+ 	// 	} echo $i;
+ 	// }
+ 	// for ($i=10; $i >= 1; $i--) { 	
+ 	// 	echo "<br />Bomb detonating in $i...<br>";
+ 	// 	if ($i === 7) {
+ 	// 		echo "bombe defused!";	
+ 	// 		break;
+ 	// 	} 
+	// }	
+
+	// $packages = [150, 0, 350, 0, 500, -1, 1000];
+
+	// foreach ($packages as $package) {
+	// 	if ($package === 0) {
+	// 		echo "Slipped an empty box! Skipping...";
+	// 		continue;
+	// 	} elseif ($package < 0) {
+	// 		echo "System stopped: Jackpot / Error code detected!<br>";
+	// 		break;
+	// 	} else {
+	// 		echo "<br><br>Processing package worth $package...<br>";
+	// 	}	
+	// }
+
+	// function
+
+	// function sayHello($name){
+	// 	echo "Good morning $name";
+	// }
+	// // sayHello('Karl!');
+
+	// function formatProduct($product){
+	// 	echo "{$product['name']} costs {$product['price']} to buy <br />";
+	// 	return "{$product['name']} costs {$product['price']} to buy <br />";
+	// }
+	// formatProduct(['name' => 'brake lever', 'price' => 20]);
+	// $formatted = formatProduct(['name' => 'corsa tires', 'price' => 50]);
+	// echo $formatted;
+
+	// echo "<h3>Level 1: Currency Converter</h3>";
+
+	// function convertToDollar($peso) {
+	//     return $peso / 56; // Ibinabalik ang resulta ng computation
+	// }
+
+	// $dollar_value = convertToDollar(1000);
+	// // Ginamit natin ang number_format() para 2 decimal places lang ang lumabas
+	// echo "Ang 1000 pesos mo ay nagkakahalaga ng $" . number_format($dollar_value, 2) . "<br>";
+
+ 	// $name = 'prince';
+	// function myName(){
+	// 	global $name;
+	// 	echo "my name $name";
+	// }
+	// myName();
+
+ 	include('ninja.php');
+ 	require('ninja.php');
+
+ 	echo 'end of PHP';
+ 	
  	?></h1>
-
- </body>
- </html>
+ </body>	
+ </html> -->
