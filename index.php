@@ -342,11 +342,13 @@
 	// }
 	// myName();
 
- 	include('ninja.php');
- 	require('ninja.php');
+ 	// include('ninja.php');
+ 	// require('ninja.php');
 
- 	echo 'end of PHP';
+ 	// echo 'end of PHP';
+
+ 	include ('templates/header.php');
+ 	include ('templates/footer.php');
  	
  	?></h1>
- </body>	
- </html> -->
+</html>
