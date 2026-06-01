@@ -5,8 +5,12 @@
 	// 	echo $_POST['Ingredients'];
 	// }
 	
+	include('config/db_connect.php');
+
 	$title = $email = $ingredients = '';
 	$errors = array('email'=>'', 'title'=> '', 'ingredients'=> '');
+
+	if(isset($_POST['submit'])){
 
 	if (empty($_POST['email'])) {
 		$errors['email'] = "email are required <br />";
@@ -30,8 +34,25 @@
 		$errors['ingredients'] = "At least one ingredients are required <br />";
 	} else {
 		$ingredients = $_POST['ingredients'];
-		if (!preg_match('/^[a-zA-Z\s]+$/', $ingredients)){
-			$errors['ingredients'] = "Ingredients must be letters and spaces only <br />";
+		if (!preg_match('/^([a-zA-Z\s]+)(,\s*[a-zA-Z\s]*)*$/', $ingredients)){
+			$errors['ingredients'] = "Ingredients must be a comma seperated list<br />";
+			}
+		}
+
+		if (array_filter($errors)) {
+			// code...
+		} else {
+			$email = mysqli_real_escape_string($conn, $_POST['email']);
+			$title = mysqli_real_escape_string($conn, $_POST['title']);
+			$ingredients = mysqli_real_escape_string($conn, $_POST['ingredients']);
+
+			$sql = "INSERT INTO pizzas(title,email,  ingredients) VALUES ('$title', '$email', '$ingredients')";
+
+			if (mysqli_query($conn, $sql)) {
+				header('Location: index.php');
+			} else { 
+				echo 'query error: ' . mysqli_error($conn);
+			}
 		}
 	}
  ?>

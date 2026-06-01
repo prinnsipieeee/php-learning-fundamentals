@@ -1,4 +1,4 @@
-<!-- <?php 
+<?php 
 	
 	// $name = "John Doe ";
 	// $age = "12";
@@ -138,17 +138,78 @@
 	// $name = 'Linus';
 	// print '<h1>Hello $name</h1>';
 	// print "<h1>Hello " . $name . "</h1>";
+	 
+	include('config/db_connect.php');
+
+	// write query & get result 
+	$sql = 'SELECT title, ingredients, id FROM pizzas ORDER BY created_at';
+
+	// make query & get result
+	$result = mysqli_query($conn, $sql);
+
+	//fetch the resulting rows as an array
+	$pizzas = mysqli_fetch_all($result, MYSQLI_ASSOC);
+
+	// free result from memory
+	mysqli_free_result($result);
+
+	// close connection
+	mysqli_close($conn);
+
+	// explode(',', $pizzas['ingredients']);
+
  ?>
 
  <!DOCTYPE html>
+ <html>
+ 		<?php include('templates/header.php'); ?>
+
+ 		<h4 class="center grey-text">Pizzas!</h4>
+ 		<div class="container">
+ 			<div class="row">
+ 				
+ 				<?php foreach ($pizzas as $pizza): ?>
+
+ 					<div class="col s6 md3">
+ 						<div class="card z-depht-0">
+ 							<img src="img/pizza.png" class="pizza">
+ 							<div class="card-content center">
+ 								<h6><?php echo htmlspecialchars($pizza['title']); ?></h6>
+ 								<ul>
+ 									<?php foreach(explode(',', $pizza['ingredients']) as $ing): ?>
+ 										<li><?php echo htmlspecialchars($ing); ?></li>
+ 									<?php endforeach; ?>
+ 								</ul>
+ 							</div>
+ 							<div class="card-action right-align">
+ 								<a class="brand-text" href="details.php?id=<?php echo $pizza['id'] ?>">more info</a>
+ 							</div>
+ 						</div>
+ 					</div>
+
+ 				<?php endforeach; ?>
+
+ 				<?php if(count($pizzas) >= 3): ?>
+ 					<p>There are 2 or more pizzas</p>
+ 				<?php else: ?>
+ 					<p>there less than 3 pizzas</p>
+ 				<?php endif; ?>
+
+ 			</div>
+ 		</div>
+
+ 		<?php include('templates/footer.php'); ?>
+ </html>
+
+<!--  <!DOCTYPE html>
  <html>
  <head>
  	<meta charset="utf-8">
  	<meta name="viewport" content="width=device-width, initial-scale=1">
  	<title>my first PHP</title>
  </head>
- <body>
- 	<!-- <h1>LOOPS</h1> -->
+ <body> -->
+ 	<!-- <h1>LOOPS</h1>
 
  	<h1><?php 
  	// for ($i=5; $i >= 1; $i--) { 
@@ -156,9 +217,9 @@
  	// } echo "Happy new Year<br>";
 
  	// $store = [
-   //  "Kape" => 15,
-   //  "Asukal" => 45,
-   //  "Tinapay" => 60
+  //   "Kape" => 15,
+  //   "Asukal" => 45,
+  //   "Tinapay" => 60
 	// ];
 	
 
@@ -347,8 +408,8 @@
 
  	// echo 'end of PHP';
 
- 	include ('templates/header.php');
- 	include ('templates/footer.php');
+ 	// include ('templates/header.php');
+ 	// include ('templates/footer.php');
  	
  	?></h1>
 </html>
